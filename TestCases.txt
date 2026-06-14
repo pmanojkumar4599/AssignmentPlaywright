@@ -1,0 +1,134 @@
+FUNCTIONAL TEST CASES - LOGIN PAGE
+====================================
+
+Application Under Test: https://practicetestautomation.com/practice-test-login/
+
+Summary: 10 test cases total - 5 positive (TC01-TC05) and 5 negative (TC06-TC10).
+All 10 are automated with Playwright (tests/login.spec.ts).
+
+------------------------------------------------------------------------------
+
+TC01 - Successful login with valid credentials
+Type            : Positive
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = student, password = Password123
+Steps           :
+  1. Enter valid username
+  2. Enter valid password
+  3. Click Submit
+Expected Result : User is redirected to the secure area; page shows "Logged In
+                  Successfully" message and a "Log out" button is visible
+
+------------------------------------------------------------------------------
+
+TC02 - Username field accepts valid input
+Type            : Positive
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = student
+Steps           :
+  1. Click on the Username field
+  2. Type a valid username
+Expected Result : The Username field displays the entered value
+
+------------------------------------------------------------------------------
+
+TC03 - Password field masks input
+Type            : Positive
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : password = Password123
+Steps           :
+  1. Click on the Password field
+  2. Type a valid password
+Expected Result : The Password field renders the value as masked characters
+                  (type="password")
+
+------------------------------------------------------------------------------
+
+TC04 - Logout returns user to the login page
+Type            : Positive
+Automated       : Yes
+Pre-conditions  : User has logged in successfully
+Test Data       : N/A
+Steps           :
+  1. Click the "Log out" button
+Expected Result : User is redirected back to the Login page
+
+------------------------------------------------------------------------------
+
+TC05 - Submit button is enabled with both fields filled
+Type            : Positive
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = student, password = Password123
+Steps           :
+  1. Enter a username
+  2. Enter a password
+Expected Result : Submit button remains clickable/enabled and triggers login on click
+
+------------------------------------------------------------------------------
+
+TC06 - Login fails with invalid username
+Type            : Negative
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = incorrectUser, password = Password123
+Steps           :
+  1. Enter an invalid username
+  2. Enter a valid password
+  3. Click Submit
+Expected Result : Login fails; error message "Your username is invalid!" is displayed
+
+------------------------------------------------------------------------------
+
+TC07 - Login fails with invalid password
+Type            : Negative
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = student, password = incorrectPassword
+Steps           :
+  1. Enter a valid username
+  2. Enter an invalid password
+  3. Click Submit
+Expected Result : Login fails; error message "Your password is invalid!" is displayed
+
+------------------------------------------------------------------------------
+
+TC08 - Login fails with empty username and password
+Type            : Negative
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = (empty), password = (empty)
+Steps           :
+  1. Leave Username field empty
+  2. Leave Password field empty
+  3. Click Submit
+Expected Result : Login fails; error message "Your username is invalid!" is displayed
+
+------------------------------------------------------------------------------
+
+TC09 - Login fails with empty username and valid password
+Type            : Negative
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = (empty), password = Password123
+Steps           :
+  1. Leave Username field empty
+  2. Enter a valid password
+  3. Click Submit
+Expected Result : Login fails; error message "Your username is invalid!" is displayed
+
+------------------------------------------------------------------------------
+
+TC10 - Login fails with valid username and empty password
+Type            : Negative
+Automated       : Yes
+Pre-conditions  : User is on the Login page
+Test Data       : username = student, password = (empty)
+Steps           :
+  1. Enter a valid username
+  2. Leave Password field empty
+  3. Click Submit
+Expected Result : Login fails; error message "Your password is invalid!" is displayed
